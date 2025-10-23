@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karra Siddivinay</title>
+<meta name="description" content="Karra Siddivinay — Full-Stack Developer (React, Angular, Spring Boot, AWS). One-page professional portfolio.">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+:root {
+  --panel: rgba(8, 23, 72, 0.85);
+  --accent: #00f0ff;
+  --accent2: #1abc9c;
+  --muted: #8b98b8;
+  --radius: 18px;
+  --maxw: 1200px;
+  color-scheme: dark;
+}
+
+* {margin:0;padding:0;box-sizing:border-box;}
+body {
+  font-family:'Inter',sans-serif;
+  background: linear-gradient(270deg, #08074e, #0c102d, #072046, hsl(233, 45%, 21%));
+  background-size: 800% 800%;
+  animation: gradientBG 20s ease infinite;
+  color:#e6f0ff;
+  line-height:1.6;
+  scroll-behavior: smooth;
+}
+
+@keyframes gradientBG {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+a {text-decoration:none;color:inherit;}
+.site {max-width:var(--maxw);margin:0 auto;padding:20px;}
+
+/* Header */
+header {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  padding:40px 0 20px;
+}
+header .photo {
+  width:160px;height:160px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid rgba(255,255,255,0.05);
+  transition:0.4s;
+}
+header .photo:hover {transform:scale(1.1);box-shadow:0 12px 30px rgba(26,188,156,0.5);}
+header .photo img {width:100%;height:100%;object-fit:cover;}
+header .hero {flex:1;}
+header .hero h1 {
+  font-size:3rem;
+  font-weight:900;
+  background: linear-gradient(90deg, #00f0ff, #1abc9c);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+header .hero .title {
+  color: var(--muted);
+  margin:10px 0;
+  font-weight:500;
+  font-size:1.1rem;
+}
+header .hero .hero-actions {
+  display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;
+}
+
+/* Buttons */
+.btn {
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:16px;
+  font-weight:600;cursor:pointer;transition:0.3s;
+}
+.btn.primary {
+  background: linear-gradient(90deg,#00f0ff,#1abc9c);
+  color:#0d1117;
+  box-shadow:0 6px 18px rgba(26,188,156,0.3);
+}
+.btn.primary:hover {transform:scale(1.05);box-shadow:0 12px 28px rgba(26,188,156,0.5);}
+.btn.ghost {
+  border:1px solid rgba(255,255,255,0.2);
+  background:transparent;
+  color:var(--muted);
+}
+.btn.ghost:hover {border-color: var(--accent2); color: var(--accent2);}
+
+/* Sections */
+section {margin:50px 0;opacity:0;transform:translateY(40px);transition:0.8s ease-out;}
+section.active {opacity:1;transform:translateY(0);}
+h2 {color: var(--accent2); font-size:1.6rem; margin-bottom:20px;}
+
+/* Skills */
+.skills {display:flex;flex-wrap:wrap;gap:14px;}
+.skill {
+  background: rgba(255,255,255,0.05);
+  padding:12px 18px;
+  border-radius:14px;
+  font-weight:500;
+  transition:0.3s;
+}
+.skill:hover {background: var(--accent);color:#0d1117;transform:scale(1.1);}
+
+/* Boxes for Projects/Education/Achievements/Certificates */
+.box-list {display:grid;gap:20px; grid-template-columns: repeat(auto-fit,minmax(280px,1fr));}
+.box-item {
+  background: var(--panel);
+  padding:20px;
+  border-radius: var(--radius);
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 12px 25px rgba(0,0,0,0.4);
+  transition:0.3s;
+}
+.box-item:hover {transform:scale(1.03); box-shadow:0 15px 35px rgba(26,188,156,0.5);}
+.box-item strong {color:#fff; display:block; margin-bottom:4px;}
+.box-item span {color:var(--muted); font-size:0.9rem;}
+.box-item p {color: var(--muted); font-size:0.95rem; line-height:1.4;}
+
+/* Contact */
+.contact a {display:flex;align-items:center;gap:10px;margin-top:8px;color:inherit;transition:0.3s;}
+.contact a:hover {color: var(--accent);}
+
+/* Footer */
+footer {text-align:center;color:var(--muted);margin-top:60px;font-size:0.85rem;}
+
+/* Responsive */
+@media(max-width:980px){header{flex-direction:column;text-align:center;}header .photo{width:140px;height:140px;} header .hero{flex:unset;}}
+@media(max-width:600px){header .hero h1{font-size:2rem;}}
+</style>
+</head>
+<body>
+
+<div class="site">
+<header>
+  <div class="photo"><img src="icon.jpg" alt="Karra Siddivinay"></div>
+  <div class="hero">
+    <h1>KARRA SIDDIVINAY</h1>
+    <div class="title">MCA • Full-Stack Developer — React • Angular • Spring Boot • AWS</div>
+    <div class="hero-actions">
+      <a class="btn primary" href="SIDDIVINAY___RESUME...pdf" download><i class="fa-solid fa-download"></i> Resume</a>
+      <a class="btn ghost" href="https://github.com/ksvinaymanikanta" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/siddivinay-karra-813138343" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Career -->
+  <section id="career">
+    <h2>Career Objective</h2>
+    <p>To work in a well-established company where I can utilize my skills, grow professionally, learn new technologies, and contribute to the organization's success.</p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Key Skills</h2>
+    <div class="skills">
+      <div class="skill"><i class="fab fa-java"></i> Java & Spring Boot</div>
+      <div class="skill"><i class="fab fa-react"></i> React.js • React Native</div>
+      <div class="skill"><i class="fab fa-angular"></i> Angular</div>
+      <div class="skill">HTML • CSS • JS</div>
+      <div class="skill">SQL (MySQL)</div>
+      <div class="skill">Docker • Redis • Kafka</div>
+      <div class="skill">Git / GitHub • Maven / Gradle</div>
+      <div class="skill"><i class="fab fa-aws"></i> AWS </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="box-list">
+      <div class="box-item">
+        <strong>Course Learning Website</strong>
+        <span>Spring Boot • React • Docker • Redis • MySQL • AWS</span>
+        <p>Back-end with Spring Boot, Dockerized, cached with Redis. Front-end in React. CI/CD using Jenkins, deployed on AWS.</p>
+      </div>
+      <div class="box-item">
+        <strong>Food App (Multi-App)</strong>
+        <span>React Native • Spring Boot • WebSockets • Kafka</span>
+        <p>Multi-app ecosystem: user, restaurant, delivery partner, and admin apps. Real-time location updates using WebSockets & Kafka.</p>
+      </div>
+      <div class="box-item">
+        <strong>Employee Management System</strong>
+        <span>React • Spring Boot • MySQL • AWS</span>
+        <p>Front-end built with React Js, responsive and fast. Backend APIs with Spring Boot and MySQL. Hosted on AWS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Achievements -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="box-list">
+      <div class="box-item">
+        <strong>MCA (2022–2024)</strong>
+        <span>Aditya College of Engineering & Technology — 8.0</span>
+      </div>
+      <div class="box-item">
+        <strong>BSc (2019–2022)</strong>
+        <span>AVR & VPR Degree College — 8.32</span>
+      </div>
+      <div class="box-item">
+        <strong>Intermediate (2017–2018)</strong>
+        <span>Aditya Junior College — 7.42</span>
+      </div>
+      <div class="box-item">
+        <strong>SSC (2017)</strong>
+        <span>SG MPL High School — 9.0</span>
+      </div>
+    </div>
+
+    <h2>Achievements</h2>
+    <div class="box-list">
+      <div class="box-item">1st in school from 1st to 10th Grade with multiple awards.</div>
+      <div class="box-item">1st rank in degree college; 3rd rank at town level.</div>
+      <div class="box-item">Projects currently live in production.</div>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates">
+    <h2>Certifications</h2>
+    <div class="box-list">
+      <div class="box-item">C Language — Cisco Academy</div>
+      <div class="box-item">Data Science — Cisco Academy</div>
+      <div class="box-item">Java Programming — Oracle Academy</div>
+      <div class="box-item">DBMS — Oracle Academy</div>
+      <div class="box-item">Python Programming — Cisco Academy</div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact">
+      <a href="tel:+916302940945"><i class="fas fa-phone"></i> +91‑6302940945</a>
+      <a href="mailto:ksvinay999@gmail.com"><i class="fas fa-envelope"></i> ksvinay999@gmail.com</a>
+      <a href="https://github.com/ksvinaymanikanta" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://www.linkedin.com/in/siddivinay-karra-813138343" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <small>&copy; 2025 Karra Siddivinay - Portfolio.</small>
+</footer>
+</div>
+
+<script>
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("active");
+    }
+  });
+},{threshold:0.2});
+sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
